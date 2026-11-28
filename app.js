@@ -201,6 +201,7 @@
   const petals = [];
   const bokehs = [];
   const bursts = [];
+  const hearts = [];
   const shootingStars = [];
 
   function resizeFxCanvas() {
@@ -284,6 +285,59 @@
     }
   }
 
+  function spawnHearts(x, y, count, spread) {
+    if (prefersReducedMotion) return;
+    const palette = [
+      '232, 158, 173',
+      '218, 74, 108',
+      '231, 195, 124',
+      '255, 196, 210',
+      '188, 56, 88'
+    ];
+    for (let i = 0; i < count; i++) {
+      if (hearts.length > 140) hearts.shift();
+      const sp = spread || 1;
+      hearts.push({
+        x: x + (Math.random() - 0.5) * 80 * sp,
+        y: y + (Math.random() - 0.5) * 30 * sp,
+        vx: (Math.random() - 0.5) * 2.2 * sp,
+        vy: -(Math.random() * 2.2 + 1.15),
+        size: Math.random() * 11 + 8,
+        rot: (Math.random() - 0.5) * 0.45,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: Math.random() * 0.045 + 0.02,
+        alpha: 1,
+        decay: Math.random() * 0.005 + 0.0045,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+  }
+
+  function drawHeartShape(ctx, x, y, s, rot, rgb, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+
+    // Soft ambient heart glow
+    const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, s * 1.9);
+    glow.addColorStop(0, `rgba(${rgb}, ${alpha * 0.45})`);
+    glow.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp luminous Bezier heart
+    ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.4);
+    ctx.bezierCurveTo(-s * 0.95, -s * 0.25, -s * 0.85, -s * 1.15, 0, -s * 0.48);
+    ctx.bezierCurveTo(s * 0.85, -s * 1.15, s * 0.95, -s * 0.25, 0, s * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
   function launchGrandFireworks() {
     if (prefersReducedMotion) return;
     const spots = [
@@ -294,8 +348,16 @@
       [fxW * 0.60, fxH * 0.30, 'rose']
     ];
     spots.forEach(([x, y, tone], idx) => {
-      setTimeout(() => spawnBurst(x, y, 42, tone), idx * 240);
+      setTimeout(() => {
+        spawnBurst(x, y, 42, tone);
+        spawnHearts(x, y, 12, 1.5);
+      }, idx * 240);
     });
+    // Rising shower of hearts from bottom & center
+    spawnHearts(fxW * 0.5, fxH * 0.62, 26, 2.2);
+    setTimeout(() => spawnHearts(fxW * 0.32, fxH * 0.72, 18, 2.0), 420);
+    setTimeout(() => spawnHearts(fxW * 0.68, fxH * 0.72, 18, 2.0), 760);
+
     for (let i = 0; i < 24; i++) {
       const p = makePetal(-10 - Math.random() * 140);
       p.vy *= 2.2;
@@ -416,6 +478,21 @@
       fxCtx.beginPath();
       fxCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
       fxCtx.fill();
+    }
+
+    // Floating & Bursting Glowing Hearts
+    for (let i = hearts.length - 1; i >= 0; i--) {
+      const h = hearts[i];
+      h.sway += h.swaySpeed;
+      h.x += h.vx + Math.sin(h.sway) * 0.65;
+      h.y += h.vy;
+      h.vx *= 0.985;
+      h.alpha -= h.decay;
+      if (h.alpha <= 0 || h.y < -40) {
+        hearts.splice(i, 1);
+        continue;
+      }
+      drawHeartShape(fxCtx, h.x, h.y, h.size, h.rot + Math.sin(h.sway) * 0.14, h.color, h.alpha);
     }
   }
 
@@ -876,8 +953,343 @@
   initKonyaCanvas();
 
   // =========================================================================
-  // 6. MEMORIES FILTER & LIGHTBOX MODAL
+  // 6. PAINTERLY MEMORY ART CANVASES + FILTER & LIGHTBOX MODAL
   // =========================================================================
+  function paintMemoryScene(canvas, scene) {
+    const W = 640;
+    const H = 360;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Helper: atmospheric warm bokeh
+    function drawBokeh(count, colorA, colorB) {
+      for (let i = 0; i < count; i++) {
+        const x = ((i * 137.5) % W);
+        const y = ((i * 73.1) % (H * 0.65));
+        const r = 10 + (i % 5) * 8;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, i % 2 === 0 ? colorA : colorB);
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (scene === 'cheesecake') {
+      // Candlelit patisserie velvet backdrop
+      const bg = ctx.createRadialGradient(W * 0.48, H * 0.36, 30, W * 0.5, H * 0.5, W * 0.72);
+      bg.addColorStop(0, '#5a2134');
+      bg.addColorStop(0.5, '#270d18');
+      bg.addColorStop(1, '#10060b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      drawBokeh(18, 'rgba(255, 214, 134, 0.24)', 'rgba(232, 158, 173, 0.16)');
+
+      // Velvet table surface
+      const tbl = ctx.createLinearGradient(0, H * 0.64, 0, H);
+      tbl.addColorStop(0, '#2a101b');
+      tbl.addColorStop(1, '#0e050a');
+      ctx.fillStyle = tbl;
+      ctx.fillRect(0, H * 0.64, W, H * 0.36);
+
+      // Soft warm candlelight from right
+      const cg = ctx.createRadialGradient(W * 0.82, H * 0.42, 8, W * 0.82, H * 0.48, 220);
+      cg.addColorStop(0, 'rgba(255, 225, 148, 0.46)');
+      cg.addColorStop(0.5, 'rgba(232, 150, 96, 0.16)');
+      cg.addColorStop(1, 'transparent');
+      ctx.fillStyle = cg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Porcelain gold-rimmed plate + shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
+      ctx.beginPath();
+      ctx.ellipse(308, 286, 178, 30, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const plate = ctx.createLinearGradient(135, 260, 480, 290);
+      plate.addColorStop(0, '#cfc2b6');
+      plate.addColorStop(0.5, '#fff9f2');
+      plate.addColorStop(1, '#b9a698');
+      ctx.fillStyle = plate;
+      ctx.beginPath();
+      ctx.ellipse(308, 274, 172, 28, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#e7c37c';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // 3D Cheesecake slice: Graham biscuit crust
+      ctx.fillStyle = '#8b522c';
+      ctx.beginPath();
+      ctx.moveTo(192, 248);
+      ctx.lineTo(418, 248);
+      ctx.lineTo(418, 272);
+      ctx.lineTo(192, 272);
+      ctx.closePath();
+      ctx.fill();
+
+      // Creamy vanilla cheesecake body (3D shaded)
+      const bodyG = ctx.createLinearGradient(192, 156, 418, 250);
+      bodyG.addColorStop(0, '#f3dfcc');
+      bodyG.addColorStop(0.55, '#fff6eb');
+      bodyG.addColorStop(1, '#e0c4ad');
+      ctx.fillStyle = bodyG;
+      ctx.beginPath();
+      ctx.moveTo(192, 172);
+      ctx.lineTo(418, 126);
+      ctx.lineTo(418, 250);
+      ctx.lineTo(192, 250);
+      ctx.closePath();
+      ctx.fill();
+
+      // Perspective caramelized / glossy crimson berry top
+      const topG = ctx.createLinearGradient(192, 120, 418, 170);
+      topG.addColorStop(0, '#c83456');
+      topG.addColorStop(0.5, '#9e1f3e');
+      topG.addColorStop(1, '#681028');
+      ctx.fillStyle = topG;
+      ctx.beginPath();
+      ctx.moveTo(192, 172);
+      ctx.lineTo(348, 102);
+      ctx.lineTo(418, 126);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glossy berry coulis drips down the front face
+      ctx.fillStyle = '#b42648';
+      ctx.beginPath();
+      ctx.moveTo(192, 172);
+      ctx.lineTo(418, 126);
+      ctx.lineTo(418, 146);
+      ctx.quadraticCurveTo(395, 178, 378, 148);
+      ctx.quadraticCurveTo(352, 198, 332, 156);
+      ctx.quadraticCurveTo(304, 186, 282, 162);
+      ctx.quadraticCurveTo(248, 206, 224, 174);
+      ctx.quadraticCurveTo(205, 190, 192, 184);
+      ctx.closePath();
+      ctx.fill();
+
+      // Plump 3D raspberries + specular highlights
+      [[340, 114, 15], [312, 126, 13], [364, 126, 12]].forEach(([bx, by, br]) => {
+        const rg = ctx.createRadialGradient(bx - 4, by - 4, 2, bx, by, br);
+        rg.addColorStop(0, '#ff6a8c');
+        rg.addColorStop(0.55, '#a81c3e');
+        rg.addColorStop(1, '#4d081a');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.beginPath();
+        ctx.arc(bx - br * 0.3, by - br * 0.3, br * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Tiny glowing jasmine flower beside the plate
+      ctx.save();
+      ctx.translate(152, 294);
+      for (let p = 0; p < 5; p++) {
+        ctx.rotate((Math.PI * 2) / 5);
+        ctx.fillStyle = 'rgba(255, 248, 238, 0.9)';
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 4.2, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#e7c37c';
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else if (scene === 'hug') {
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.48, 18, W * 0.5, H * 0.5, W * 0.68);
+      bg.addColorStop(0, '#9e2e52');
+      bg.addColorStop(0.42, '#4a142c');
+      bg.addColorStop(0.78, '#1d0816');
+      bg.addColorStop(1, '#0b040c');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      drawBokeh(28, 'rgba(255, 224, 165, 0.3)', 'rgba(255, 178, 202, 0.24)');
+
+      // Luminous intertwined rose-gold aurora ribbons + radiant heart core
+      const halo = ctx.createRadialGradient(W * 0.5, H * 0.5, 8, W * 0.5, H * 0.5, 145);
+      halo.addColorStop(0, 'rgba(255, 240, 212, 0.72)');
+      halo.addColorStop(0.45, 'rgba(232, 158, 173, 0.34)');
+      halo.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(W * 0.5, H * 0.5, 145, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flowing silk light ribbons meeting at center
+      for (let r = 0; r < 3; r++) {
+        ctx.strokeStyle = r === 0 ? 'rgba(255, 244, 224, 0.55)' : (r === 1 ? 'rgba(231, 195, 124, 0.45)' : 'rgba(232, 158, 173, 0.45)');
+        ctx.lineWidth = 2.4 - r * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(40, H * (0.68 - r * 0.08));
+        ctx.bezierCurveTo(200, H * (0.28 + r * 0.1), 440, H * (0.72 - r * 0.1), W - 40, H * (0.34 + r * 0.08));
+        ctx.stroke();
+      }
+
+      // Sculpted glowing multi-layer glass heart centerpiece
+      drawHeartShape(ctx, W * 0.5, H * 0.53, 56, 0, '232, 158, 173', 0.42);
+      drawHeartShape(ctx, W * 0.5, H * 0.53, 38, 0, '255, 232, 200', 0.78);
+      drawHeartShape(ctx, W * 0.5, H * 0.53, 20, 0, '255, 248, 238', 0.95);
+    } else if (scene === 'yks') {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0a1026');
+      bg.addColorStop(0.55, '#1e112b');
+      bg.addColorStop(1, '#120814');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Arched starry night window
+      ctx.fillStyle = '#070b1a';
+      ctx.beginPath();
+      ctx.roundRect(350, 26, 230, 200, [115, 115, 6, 6]);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(231,195,124,0.35)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      for (let i = 0; i < 42; i++) {
+        ctx.fillStyle = i % 3 === 0 ? '#e7c37c' : '#fff8ee';
+        ctx.beginPath();
+        ctx.arc(372 + ((i * 53) % 186), 46 + ((i * 37) % 158), (i % 3) * 0.6 + 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Warm study desk + glowing vintage lamp pool
+      const lamp = ctx.createRadialGradient(175, 178, 12, 185, 220, 230);
+      lamp.addColorStop(0, 'rgba(255, 224, 148, 0.56)');
+      lamp.addColorStop(0.5, 'rgba(232, 158, 120, 0.18)');
+      lamp.addColorStop(1, 'transparent');
+      ctx.fillStyle = lamp;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = '#251118';
+      ctx.fillRect(0, 250, W, 110);
+
+      // Open notebook
+      ctx.fillStyle = '#f5eadb';
+      ctx.beginPath();
+      ctx.moveTo(118, 294); ctx.lineTo(252, 262); ctx.lineTo(318, 286); ctx.lineTo(182, 326);
+      ctx.closePath();
+      ctx.fill();
+
+      // Softly glowing phone & rising message sparks
+      ctx.fillStyle = '#1b1122';
+      ctx.beginPath();
+      ctx.roundRect(340, 268, 56, 34, 6);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(232, 158, 173, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(346, 273, 44, 24, 4);
+      ctx.fill();
+      drawBokeh(14, 'rgba(231, 195, 124, 0.3)', 'rgba(232, 158, 173, 0.25)');
+    } else if (scene === 'midnight') {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#070e28');
+      bg.addColorStop(0.65, '#18183c');
+      bg.addColorStop(1, '#120a1c');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Stars
+      for (let i = 0; i < 65; i++) {
+        ctx.fillStyle = i % 4 === 0 ? 'rgba(231,195,124,0.85)' : 'rgba(255,248,238,0.75)';
+        ctx.beginPath();
+        ctx.arc((i * 97) % W, (i * 53) % (H * 0.85), (i % 3) * 0.6 + 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Glowing crescent moon (transparent inner curve via offscreen)
+      const mg = ctx.createRadialGradient(210, 126, 10, 210, 126, 130);
+      mg.addColorStop(0, 'rgba(255, 242, 198, 0.5)');
+      mg.addColorStop(0.5, 'rgba(231, 195, 124, 0.14)');
+      mg.addColorStop(1, 'transparent');
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.arc(210, 126, 130, 0, Math.PI * 2);
+      ctx.fill();
+
+      const mc = document.createElement('canvas');
+      mc.width = 140; mc.height = 140;
+      const mctx = mc.getContext('2d');
+      mctx.fillStyle = '#fff8e2';
+      mctx.beginPath(); mctx.arc(70, 70, 48, 0, Math.PI * 2); mctx.fill();
+      mctx.globalCompositeOperation = 'destination-out';
+      mctx.beginPath(); mctx.arc(92, 60, 44, 0, Math.PI * 2); mctx.fill();
+      ctx.drawImage(mc, 140, 56);
+
+      // Flowing sheer curtains on left & right + gentle soundwaves
+      ctx.fillStyle = 'rgba(24, 12, 32, 0.72)';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(118, 0); ctx.quadraticCurveTo(84, 175, 138, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 118, 0); ctx.quadraticCurveTo(W - 84, 175, W - 138, H); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = 'rgba(232, 158, 173, 0.48)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(295, 210);
+      ctx.bezierCurveTo(355, 165, 415, 245, 495, 195);
+      ctx.stroke();
+    } else if (scene === 'future') {
+      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.66);
+      sky.addColorStop(0, '#0a0b22');
+      sky.addColorStop(0.55, '#3b1b3e');
+      sky.addColorStop(1, '#c97668');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H * 0.66);
+
+      const sea = ctx.createLinearGradient(0, H * 0.66, 0, H);
+      sea.addColorStop(0, '#462139');
+      sea.addColorStop(1, '#0d0714');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, H * 0.66, W, H * 0.34);
+
+      // Dawn sun/star glow on horizon
+      const dg = ctx.createRadialGradient(W * 0.5, H * 0.64, 6, W * 0.5, H * 0.64, 190);
+      dg.addColorStop(0, 'rgba(255, 242, 200, 0.85)');
+      dg.addColorStop(0.4, 'rgba(232, 158, 173, 0.35)');
+      dg.addColorStop(1, 'transparent');
+      ctx.fillStyle = dg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Distant mountains
+      ctx.fillStyle = '#1b0d20';
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.66);
+      ctx.lineTo(135, H * 0.54);
+      ctx.lineTo(260, H * 0.64);
+      ctx.lineTo(420, H * 0.56);
+      ctx.lineTo(540, H * 0.63);
+      ctx.lineTo(W, H * 0.58);
+      ctx.lineTo(W, H * 0.66);
+      ctx.closePath();
+      ctx.fill();
+
+      // Shimmering reflection on water
+      for (let i = 0; i < 10; i++) {
+        ctx.fillStyle = `rgba(255, 232, 185, ${0.55 - i * 0.045})`;
+        ctx.beginPath();
+        ctx.ellipse(W * 0.5, H * 0.69 + i * 11, 58 - i * 4, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Stars overhead
+      for (let i = 0; i < 45; i++) {
+        ctx.fillStyle = '#fff8ee';
+        ctx.beginPath();
+        ctx.arc((i * 113) % W, (i * 41) % (H * 0.45), (i % 2) + 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  document.querySelectorAll('.pc-art-canvas').forEach((cv) => {
+    paintMemoryScene(cv, cv.dataset.scene);
+  });
+
   const memoryNotes = [
     'Binlerce mesajın arasında kalbimin ilk kez durup baktığı yer.',
     'Gece yarılarını sabaha bağlayan sesin, mesafeyi unutturan en güzel sığınak.',
@@ -920,7 +1332,19 @@
   function openModal(idx) {
     activeModalIdx = (idx + postcards.length) % postcards.length;
     const card = postcards[activeModalIdx];
-    modalBanner.innerHTML = card.querySelector('.pc-banner').innerHTML;
+    const srcCanvas = card.querySelector('.pc-banner canvas');
+    const srcImg = card.querySelector('.pc-banner img');
+    modalBanner.innerHTML = '';
+    if (srcImg) {
+      const img = document.createElement('img');
+      img.src = srcImg.src;
+      img.alt = '';
+      modalBanner.appendChild(img);
+    } else if (srcCanvas) {
+      const cv = document.createElement('canvas');
+      paintMemoryScene(cv, srcCanvas.dataset.scene);
+      modalBanner.appendChild(cv);
+    }
     modalDate.textContent = card.querySelector('.mc-date').textContent;
     modalTitle.textContent = card.querySelector('.mc-title').textContent;
     modalDesc.textContent = card.querySelector('.mc-desc').textContent;
@@ -1195,6 +1619,11 @@
     renderSavedWishes();
     launchFestivalLantern(text);
     wishInput.value = '';
+    const sub = document.getElementById('wish-dedication-sub');
+    if (sub) {
+      sub.classList.add('is-blessed');
+      setTimeout(() => sub.classList.remove('is-blessed'), 1800);
+    }
   });
   renderSavedWishes();
   initLanternCanvas();
@@ -1387,6 +1816,10 @@
   function blowOutCandle(c) {
     if (!c.lit) return;
     c.lit = false;
+    const rect = cakeWrap.getBoundingClientRect();
+    const screenX = rect.left + (c.x / CAKE_W) * rect.width;
+    const screenY = rect.top + ((c.y - c.h) / CAKE_H) * rect.height;
+    spawnHearts(screenX, screenY, 3, 0.7);
     for (let s = 0; s < 5; s++) {
       smokeWisps.push({
         x: c.x + (Math.random() - 0.5) * 3,

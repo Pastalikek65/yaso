@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
 
@@ -331,22 +331,7 @@
           <!-- 1: YKS Grubu -->
           <button type="button" class="postcard reveal" data-index="0" data-cat="ilkler">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <linearGradient id="mb1" x1="0" y1="0" x2="400" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#201134"/>
-                    <stop offset="55%" stop-color="#3c1738"/>
-                    <stop offset="100%" stop-color="#170b18"/>
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="150" fill="url(#mb1)"/>
-                <circle cx="310" cy="46" r="56" fill="rgba(232,158,173,0.16)"/>
-                <path d="M40 120 Q140 85 245 58" stroke="rgba(231,195,124,0.45)" stroke-dasharray="4 5"/>
-                <path d="M272 44 L204 72 L230 84 L258 60 L237 92 L262 108 L272 44Z" fill="rgba(255,248,238,0.16)" stroke="#fff8ee" stroke-width="1.5" stroke-linejoin="round"/>
-                <circle cx="88" cy="44" r="2" fill="#e7c37c"/>
-                <circle cx="154" cy="30" r="1.5" fill="#fff8ee"/>
-                <circle cx="348" cy="108" r="2.2" fill="#e89ead"/>
-              </svg>
+              <canvas class="pc-art-canvas" data-scene="yks"></canvas>
             </div>
             <div class="pc-body">
               <p class="mc-date">Başlangıç</p>
@@ -359,20 +344,7 @@
           <!-- 2: Geç Saatlere Kadar -->
           <button type="button" class="postcard reveal" data-index="1" data-cat="ilkler">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <linearGradient id="mb2" x1="0" y1="0" x2="400" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#0d1734"/>
-                    <stop offset="60%" stop-color="#1e173a"/>
-                    <stop offset="100%" stop-color="#140b18"/>
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="150" fill="url(#mb2)"/>
-                <circle cx="110" cy="64" r="46" fill="rgba(231,195,124,0.14)"/>
-                <path d="M118 36 C100 39 90 55 93 72 C96 88 110 98 128 93 C112 93 102 80 102 65 C102 51 109 40 118 36Z" fill="#fff8ee" stroke="#e7c37c" stroke-width="1"/>
-                <path d="M178 78 Q210 52 242 78 T306 78 T366 78" stroke="rgba(232,158,173,0.65)" stroke-width="1.5"/>
-                <path d="M178 88 Q210 68 242 88 T306 88 T366 88" stroke="rgba(231,195,124,0.4)" stroke-width="1"/>
-              </svg>
+              <canvas class="pc-art-canvas" data-scene="midnight"></canvas>
             </div>
             <div class="pc-body">
               <p class="mc-date">Her gece</p>
@@ -385,21 +357,7 @@
           <!-- 3: İlk Sarılma (Featured 4 cols) -->
           <button type="button" class="postcard postcard-featured reveal" data-index="2" data-cat="ozel">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 520 155" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <radialGradient id="mb3" cx="50%" cy="50%" r="60%">
-                    <stop offset="0%" stop-color="#8b2546"/>
-                    <stop offset="55%" stop-color="#3c1125"/>
-                    <stop offset="100%" stop-color="#140912"/>
-                  </radialGradient>
-                </defs>
-                <rect width="520" height="155" fill="url(#mb3)"/>
-                <circle cx="260" cy="78" r="68" stroke="rgba(231,195,124,0.28)" stroke-dasharray="3 6"/>
-                <circle cx="260" cy="78" r="46" fill="rgba(232,158,173,0.18)"/>
-                <path d="M260 118 C260 118 214 89 214 60 C214 44 226 34 240 34 C249 34 256 39 260 46 C264 39 271 34 280 34 C294 34 306 44 306 60 C306 89 260 118 260 118Z" fill="rgba(255,248,238,0.18)" stroke="#fff8ee" stroke-width="1.6"/>
-                <circle cx="120" cy="46" r="2.2" fill="#e7c37c"/>
-                <circle cx="408" cy="108" r="2.2" fill="#e7c37c"/>
-              </svg>
+              <canvas class="pc-art-canvas" data-scene="hug"></canvas>
             </div>
             <div class="pc-body">
               <p class="mc-date">24 Ekim</p>
@@ -412,19 +370,7 @@
           <!-- 4: Dilek Balonu (2 cols) -->
           <button type="button" class="postcard reveal" data-index="3" data-cat="ozel">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 320 155" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <radialGradient id="mb4" cx="50%" cy="46%" r="55%">
-                    <stop offset="0%" stop-color="#c98042" stop-opacity="0.55"/>
-                    <stop offset="55%" stop-color="#2c1632"/>
-                    <stop offset="100%" stop-color="#110918"/>
-                  </radialGradient>
-                </defs>
-                <rect width="320" height="155" fill="url(#mb4)"/>
-                <path d="M134 62 C134 38 146 28 160 28 C174 28 186 38 186 62 L176 108 H144 L134 62Z" fill="rgba(255,232,168,0.45)" stroke="#fff8ee" stroke-width="1.4"/>
-                <path d="M160 104 C164 94 164 88 160 83 C156 88 156 94 160 104Z" fill="#fff9db"/>
-                <path d="M0 155 V132 Q160 116 320 134 V155 Z" fill="rgba(11,6,16,0.8)"/>
-              </svg>
+              <img src="./assets/mem-lantern.jpg" alt="" loading="lazy">
             </div>
             <div class="pc-body">
               <p class="mc-date">24 Aralık</p>
@@ -437,21 +383,7 @@
           <!-- 5: Bowling -->
           <button type="button" class="postcard reveal" data-index="4" data-cat="birlikte">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <linearGradient id="mb5" x1="0" y1="0" x2="400" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#281228"/>
-                    <stop offset="55%" stop-color="#4b1936"/>
-                    <stop offset="100%" stop-color="#170b18"/>
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="150" fill="url(#mb5)"/>
-                <path d="M60 150 L150 45 H250 L340 150" stroke="rgba(231,195,124,0.22)" stroke-width="1.2"/>
-                <circle cx="200" cy="84" r="34" fill="rgba(232,158,173,0.18)" stroke="#fff8ee" stroke-width="1.5"/>
-                <circle cx="192" cy="74" r="3.2" fill="#e7c37c"/>
-                <circle cx="208" cy="74" r="3.2" fill="#e7c37c"/>
-                <circle cx="200" cy="88" r="3.2" fill="#e7c37c"/>
-              </svg>
+              <img src="./assets/mem-bowling.jpg" alt="" loading="lazy">
             </div>
             <div class="pc-body">
               <p class="mc-date">Birlikte</p>
@@ -464,19 +396,7 @@
           <!-- 6: Kıyafet Bakışı -->
           <button type="button" class="postcard reveal" data-index="5" data-cat="birlikte">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <linearGradient id="mb6" x1="0" y1="0" x2="400" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#2c1724"/>
-                    <stop offset="55%" stop-color="#482032"/>
-                    <stop offset="100%" stop-color="#170b18"/>
-                  </linearGradient>
-                </defs>
-                <rect width="400" height="150" fill="url(#mb6)"/>
-                <circle cx="200" cy="75" r="56" fill="rgba(231,195,124,0.12)"/>
-                <path d="M200 40 C200 33 206 28 212 28 C218 28 224 33 224 40 C224 46 218 50 212 53 L200 60" stroke="#e7c37c" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M200 60 L142 104 C138 107 140 114 146 114 H254 C260 114 262 107 258 104 L200 60Z" fill="rgba(232,158,173,0.16)" stroke="#fff8ee" stroke-width="1.5" stroke-linejoin="round"/>
-              </svg>
+              <img src="./assets/mem-boutique.jpg" alt="" loading="lazy">
             </div>
             <div class="pc-body">
               <p class="mc-date">Beraber</p>
@@ -489,22 +409,7 @@
           <!-- 7: Cheesecake (Featured 4 cols) -->
           <button type="button" class="postcard postcard-featured reveal" data-index="6" data-cat="ozel">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 520 155" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <radialGradient id="mb7" cx="50%" cy="48%" r="60%">
-                    <stop offset="0%" stop-color="#7c3648"/>
-                    <stop offset="55%" stop-color="#351422"/>
-                    <stop offset="100%" stop-color="#140912"/>
-                  </radialGradient>
-                </defs>
-                <rect width="520" height="155" fill="url(#mb7)"/>
-                <ellipse cx="260" cy="116" rx="115" ry="14" fill="rgba(231,195,124,0.16)" stroke="rgba(231,195,124,0.45)"/>
-                <path d="M188 84 L322 44 V108 H188 V84Z" fill="#f6eadc" stroke="#e7c37c" stroke-width="1.4" stroke-linejoin="round"/>
-                <path d="M188 94 H322 V108 H188 Z" fill="#b3754d"/>
-                <path d="M188 84 L322 44 V54 L188 90 Z" fill="#b83454"/>
-                <circle cx="288" cy="44" r="9" fill="#9e314e" stroke="#e7c37c" stroke-width="1.2"/>
-                <circle cx="266" cy="54" r="6" fill="#c94b6b"/>
-              </svg>
+              <canvas class="pc-art-canvas" data-scene="cheesecake"></canvas>
             </div>
             <div class="pc-body">
               <p class="mc-date">Sürpriz</p>
@@ -517,19 +422,7 @@
           <!-- 8: Daha Neler Var (2 cols) -->
           <button type="button" class="postcard reveal" data-index="7" data-cat="birlikte">
             <div class="pc-banner" aria-hidden="true">
-              <svg viewBox="0 0 320 155" preserveAspectRatio="xMidYMid slice" fill="none">
-                <defs>
-                  <radialGradient id="mb8" cx="50%" cy="50%" r="60%">
-                    <stop offset="0%" stop-color="#4c2c52"/>
-                    <stop offset="55%" stop-color="#1c112b"/>
-                    <stop offset="100%" stop-color="#110918"/>
-                  </radialGradient>
-                </defs>
-                <rect width="320" height="155" fill="url(#mb8)"/>
-                <circle cx="160" cy="78" r="48" stroke="rgba(231,195,124,0.32)" stroke-dasharray="3 5"/>
-                <path d="M160 32 L171 66 L205 78 L171 90 L160 124 L149 90 L115 78 L149 66 Z" fill="rgba(231,195,124,0.22)" stroke="#e7c37c" stroke-width="1.4"/>
-                <circle cx="160" cy="78" r="5" fill="#fff8ee"/>
-              </svg>
+              <canvas class="pc-art-canvas" data-scene="future"></canvas>
             </div>
             <div class="pc-body">
               <p class="mc-date">Gelecek</p>
@@ -760,6 +653,11 @@
             </button>
           </form>
 
+          <div class="wish-dedication" id="wish-dedication">
+            <p class="wish-dedication-main">Benim tek dileğim sensin.</p>
+            <p class="wish-dedication-sub" id="wish-dedication-sub">Umarım dileğin kabul olur ♡</p>
+          </div>
+
           <div id="saved-wishes-wrap" class="saved-wishes-wrap hidden">
             <p class="saved-wishes-label">Gökyüzüne bırakılan dilekler</p>
             <div id="saved-wishes-list" class="saved-wishes-list"></div>
@@ -844,6 +742,6 @@
   </div>
 
   <audio id="music-player" src="./kendisarkim321.mp3" preload="auto" autoplay loop playsinline></audio>
-  <script src="./app.js?v=4" defer></script>
+  <script src="./app.js?v=5" defer></script>
 </body>
 </html>
