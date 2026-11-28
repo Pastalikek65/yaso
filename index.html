@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
 
@@ -24,72 +24,10 @@
   <div id="pointer-glow" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Full-Bleed Theatrical Opening Curtain -->
-  <div id="intro-veil" class="intro-veil" role="dialog" aria-modal="true" aria-labelledby="veil-title">
-    <div class="veil-stage">
-      <div class="veil-crest" aria-hidden="true">
-        <svg viewBox="0 0 260 260" fill="none">
-          <defs>
-            <radialGradient id="veil-bloom-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#e7c37c" stop-opacity="0.34"/>
-              <stop offset="50%" stop-color="#e89ead" stop-opacity="0.14"/>
-              <stop offset="100%" stop-color="#e89ead" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="veil-petal-fill" x1="0" y1="-56" x2="0" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff8ee" stop-opacity="0.38"/>
-              <stop offset="55%" stop-color="#e89ead" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#9e314e" stop-opacity="0.3"/>
-            </linearGradient>
-          </defs>
-          <circle cx="130" cy="130" r="118" fill="url(#veil-bloom-glow)"/>
-          <circle cx="130" cy="130" r="112" stroke="rgba(231,195,124,0.28)" stroke-width="0.9"/>
-          <circle cx="130" cy="130" r="98" stroke="rgba(232,158,173,0.22)" stroke-width="0.9" stroke-dasharray="2 7"/>
-          <g class="veil-orbit-ring">
-            <rect x="52" y="52" width="156" height="156" stroke="rgba(231,195,124,0.18)" stroke-width="0.8"/>
-            <rect x="52" y="52" width="156" height="156" transform="rotate(45 130 130)" stroke="rgba(231,195,124,0.18)" stroke-width="0.8"/>
-            <circle cx="130" cy="18" r="3" fill="#e7c37c"/>
-            <circle cx="130" cy="242" r="2.6" fill="#e89ead"/>
-          </g>
-          <g class="veil-blossom" transform="translate(130 130)">
-            <!-- Outer 5 Petals -->
-            <path d="M0-56 C15-36 15-12 0 0 C-15-12 -15-36 0-56Z" fill="url(#veil-petal-fill)" stroke="#e89ead" stroke-width="1.2"/>
-            <path d="M0-56 C15-36 15-12 0 0 C-15-12 -15-36 0-56Z" transform="rotate(72)" fill="url(#veil-petal-fill)" stroke="#e89ead" stroke-width="1.2"/>
-            <path d="M0-56 C15-36 15-12 0 0 C-15-12 -15-36 0-56Z" transform="rotate(144)" fill="url(#veil-petal-fill)" stroke="#e89ead" stroke-width="1.2"/>
-            <path d="M0-56 C15-36 15-12 0 0 C-15-12 -15-36 0-56Z" transform="rotate(216)" fill="url(#veil-petal-fill)" stroke="#e89ead" stroke-width="1.2"/>
-            <path d="M0-56 C15-36 15-12 0 0 C-15-12 -15-36 0-56Z" transform="rotate(288)" fill="url(#veil-petal-fill)" stroke="#e89ead" stroke-width="1.2"/>
-            <!-- Inner Gilded Petals -->
-            <path d="M0-32 C8-20 8-6 0 0 C-8-6 -8-20 0-32Z" transform="rotate(36)" fill="rgba(231,195,124,0.18)" stroke="#e7c37c" stroke-width="0.9"/>
-            <path d="M0-32 C8-20 8-6 0 0 C-8-6 -8-20 0-32Z" transform="rotate(108)" fill="rgba(231,195,124,0.18)" stroke="#e7c37c" stroke-width="0.9"/>
-            <path d="M0-32 C8-20 8-6 0 0 C-8-6 -8-20 0-32Z" transform="rotate(180)" fill="rgba(231,195,124,0.18)" stroke="#e7c37c" stroke-width="0.9"/>
-            <path d="M0-32 C8-20 8-6 0 0 C-8-6 -8-20 0-32Z" transform="rotate(252)" fill="rgba(231,195,124,0.18)" stroke="#e7c37c" stroke-width="0.9"/>
-            <path d="M0-32 C8-20 8-6 0 0 C-8-6 -8-20 0-32Z" transform="rotate(324)" fill="rgba(231,195,124,0.18)" stroke="#e7c37c" stroke-width="0.9"/>
-            <circle r="7" fill="#e7c37c"/>
-            <circle r="13" stroke="rgba(255,248,238,0.45)" stroke-width="0.8"/>
-          </g>
-        </svg>
-      </div>
-
-      <p class="veil-kicker">Bir gece masalı · 11 Haziran 2025</p>
-      <h1 id="veil-title" class="veil-title">Yasemin</h1>
-      <p class="veil-sub">Bu bizim ikimizin şarkısı — <em>Sen Bana Sın</em></p>
-
-      <div class="veil-actions">
-        <button type="button" id="enter-story-btn" class="btn-luxe">
-          <span class="btn-luxe-sheen" aria-hidden="true"></span>
-          <span>Müziği Aç ve Hikayeye Gir</span>
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M6.5 4.5L15.5 10L6.5 15.5V4.5Z" fill="currentColor"/>
-          </svg>
-        </button>
-        <button type="button" id="silent-enter-btn" class="btn-ghost">Sessiz devam et</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Top Floating Vinyl Audio Island -->
-  <aside id="audio-island" class="audio-island is-hidden" aria-label="Müzik oynatıcı">
+  <aside id="audio-island" class="audio-island" aria-label="Müzik oynatıcı">
     <div class="vinyl-disc" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
         <circle cx="20" cy="20" r="18.5" fill="#12080e" stroke="#e7c37c" stroke-opacity="0.6" stroke-width="1"/>
         <circle cx="20" cy="20" r="14.5" stroke="rgba(255,248,238,0.16)" stroke-width="0.65"/>
         <circle cx="20" cy="20" r="10.5" stroke="rgba(255,248,238,0.13)" stroke-width="0.65"/>
@@ -99,10 +37,10 @@
     </div>
 
     <button type="button" id="audio-toggle-btn" class="island-btn" aria-label="Şarkıyı oynat veya duraklat">
-      <svg id="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M8.5 5.5V18.5L18.5 12L8.5 5.5Z" fill="currentColor"/>
       </svg>
-      <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg id="icon-pause" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/>
         <rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor"/>
       </svg>
@@ -123,12 +61,12 @@
     </div>
 
     <button type="button" id="audio-mute-btn" class="island-mute" aria-label="Sesi kapat veya aç">
-      <svg id="icon-vol-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg id="icon-vol-on" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
         <path d="M15.4 8.7C16.7 10 16.7 14 15.4 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M18.2 6.2C20.7 9 20.7 15 18.2 17.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <svg id="icon-vol-off" class="hidden" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg id="icon-vol-off" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
         <path d="M16 9.5L21 14.5M21 9.5L16 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
@@ -905,7 +843,7 @@
     </div>
   </div>
 
-  <audio id="music-player" src="./kendisarkim321.mp3" preload="metadata" loop playsinline></audio>
-  <script src="./app.js" defer></script>
+  <audio id="music-player" src="./kendisarkim321.mp3" preload="auto" autoplay loop playsinline></audio>
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>

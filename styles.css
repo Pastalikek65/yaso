@@ -218,110 +218,6 @@ input:focus-visible,
   border-color: rgba(255, 248, 238, 0.16);
 }
 
-/* ===== FULL-BLEED OPENING CURTAIN ===== */
-body.is-veiled main {
-  opacity: 0;
-  transform: scale(0.985);
-}
-
-main {
-  transition: opacity 0.95s var(--ease-cinema), transform 0.95s var(--ease-cinema);
-}
-
-.intro-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 1500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
-  background: radial-gradient(circle at 50% 42%, rgba(36, 14, 34, 0.58) 0%, rgba(11, 6, 16, 0.86) 72%);
-  backdrop-filter: blur(10px);
-  transition: opacity 0.9s var(--ease-cinema), visibility 0.9s var(--ease-cinema), transform 0.9s var(--ease-cinema);
-}
-
-.intro-veil.is-dismissed {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.04);
-  pointer-events: none;
-}
-
-.veil-stage {
-  text-align: center;
-  max-width: 560px;
-}
-
-.veil-crest {
-  width: clamp(160px, 34vw, 230px);
-  margin: 0 auto 14px;
-}
-
-.veil-crest svg {
-  width: 100%;
-  height: auto;
-}
-
-.veil-orbit-ring {
-  transform-origin: 130px 130px;
-  animation: slow-orbit 46s linear infinite;
-}
-
-.veil-blossom {
-  animation: gentle-pulse 6s ease-in-out infinite;
-}
-
-@keyframes slow-orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes gentle-pulse {
-  0%, 100% { transform: translate(130px, 130px) scale(1); }
-  50% { transform: translate(130px, 130px) scale(1.045); }
-}
-
-.veil-kicker {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 18px;
-  color: var(--gold-leaf);
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
-}
-
-.veil-title {
-  font-family: var(--font-serif);
-  font-size: clamp(3.4rem, 11vw, 5.8rem);
-  font-weight: 400;
-  line-height: 0.96;
-  background: linear-gradient(180deg, #fff8ee 30%, #e89ead 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 12px;
-}
-
-.veil-sub {
-  font-size: 15px;
-  color: var(--ink-muted);
-  margin-bottom: 30px;
-}
-
-.veil-sub em {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  color: var(--gold-leaf);
-}
-
-.veil-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
 /* ===== TOP VINYL AUDIO ISLAND ===== */
 .audio-island {
   position: fixed;
@@ -345,6 +241,11 @@ main {
   opacity: 0;
   transform: translateY(-14px);
   pointer-events: none;
+}
+
+@keyframes slow-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .vinyl-disc {

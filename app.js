@@ -423,12 +423,8 @@
   initFx();
 
   // =========================================================================
-  // 3. OPENING CURTAIN & AUDIO PLAYER (WITH SAFE REACTIVE ANALYSER)
+  // 3. AUTOMATIC MUSIC PLAYBACK & TOP VINYL AUDIO ISLAND
   // =========================================================================
-  const introVeil = document.getElementById('intro-veil');
-  const enterStoryBtn = document.getElementById('enter-story-btn');
-  const silentEnterBtn = document.getElementById('silent-enter-btn');
-
   const audio = document.getElementById('music-player');
   const audioIsland = document.getElementById('audio-island');
   const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -441,41 +437,12 @@
   const audioProgressTrack = document.getElementById('audio-progress-track');
   const audioProgressFill = document.getElementById('audio-progress-fill');
 
-  let analyser = null;
-  let freqData = null;
-
-  function setupAudioAnalyser() {
-    if (analyser) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ac = new AC();
-      const src = ac.createMediaElementSource(audio);
-      analyser = ac.createAnalyser();
-      analyser.fftSize = 64;
-      src.connect(analyser);
-      analyser.connect(ac.destination);
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-    } catch {
-      analyser = null;
-    }
-  }
+  let userPaused = false;
+  let autoplayUnlocked = false;
 
   function formatTime(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '00:00';
     return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-  }
-
-  function fadeAudioIn() {
-    if (prefersReducedMotion) { audio.volume = 0.85; return; }
-    audio.volume = 0;
-    const t0 = performance.now();
-    function step(now) {
-      const p = Math.min(1, (now - t0) / 1200);
-      audio.volume = 0.85 * p;
-      if (p < 1 && !audio.paused) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
   }
 
   function syncAudioUI() {
@@ -494,38 +461,52 @@
     audioProgressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
-  // ===== VEIL INITIAL STATE =====
-  document.body.classList.add('is-veiled');
-
-  function dismissVeil(playMusic) {
-    introVeil.classList.add('is-dismissed');
-    document.body.classList.remove('is-veiled');
-    audioIsland.classList.remove('is-hidden');
-    spawnBurst(fxW * 0.5, fxH * 0.45, 36, 'gold');
-    if (playMusic) {
-      audio.muted = false;
-      setupAudioAnalyser();
-      const p = audio.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => { fadeAudioIn(); syncAudioUI(); }).catch(() => syncAudioUI());
-      }
+  function tryAutoPlay() {
+    if (userPaused || autoplayUnlocked) return;
+    audio.muted = false;
+    audio.volume = 0.85;
+    const p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        autoplayUnlocked = true;
+        removeUnlockListeners();
+        syncAudioUI();
+      }).catch(() => {
+        syncAudioUI();
+      });
     }
-    syncAudioUI();
   }
 
-  enterStoryBtn.addEventListener('click', () => dismissVeil(true));
-  silentEnterBtn.addEventListener('click', () => dismissVeil(false));
+  function onFirstGesture(e) {
+    if (e.target && e.target.closest('#audio-island')) return;
+    tryAutoPlay();
+  }
+
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel'];
+  function removeUnlockListeners() {
+    unlockEvents.forEach((ev) => window.removeEventListener(ev, onFirstGesture, true));
+  }
+  unlockEvents.forEach((ev) => window.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+
+  // Attempt immediate automatic playback right away on load
+  tryAutoPlay();
+  window.addEventListener('load', tryAutoPlay, { once: true });
 
   audioToggleBtn.addEventListener('click', () => {
     if (audio.paused) {
+      userPaused = false;
       audio.muted = false;
       audio.volume = 0.85;
-      setupAudioAnalyser();
-      audio.play().catch(() => {});
+      audio.play().then(() => {
+        autoplayUnlocked = true;
+        removeUnlockListeners();
+        syncAudioUI();
+      }).catch(() => syncAudioUI());
     } else {
+      userPaused = true;
       audio.pause();
+      syncAudioUI();
     }
-    syncAudioUI();
   });
 
   audioMuteBtn.addEventListener('click', () => {
@@ -548,6 +529,7 @@
   });
 
   ['play', 'pause', 'timeupdate', 'loadedmetadata', 'volumechange'].forEach((ev) => audio.addEventListener(ev, syncAudioUI));
+  syncAudioUI();
 
   // =========================================================================
   // 4. HERO HOROLOGY BAR, SCROLL PROGRESS & CHAPTER MOOD
@@ -1719,13 +1701,8 @@
       frameCount++;
       const timeSec = nowMs * 0.001;
 
-      if (analyser && freqData && !audio.paused && !audio.muted) {
-        analyser.getByteFrequencyData(freqData);
-        let sum = 0;
-        for (let i = 0; i < 12; i++) sum += freqData[i];
-        state.audioEnergy = (sum / (12 * 255));
-      } else if (!audio.paused && !audio.muted) {
-        state.audioEnergy = 0.25 + 0.18 * Math.sin(timeSec * 3.2);
+      if (!audio.paused && !audio.muted) {
+        state.audioEnergy = 0.28 + 0.2 * Math.sin(timeSec * 3.1) + 0.08 * Math.cos(timeSec * 5.7);
       } else {
         state.audioEnergy *= 0.92;
       }
