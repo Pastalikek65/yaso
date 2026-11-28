@@ -1234,6 +1234,80 @@
       ctx.moveTo(295, 210);
       ctx.bezierCurveTo(355, 165, 415, 245, 495, 195);
       ctx.stroke();
+    } else if (scene === 'balloon') {
+      // Deep starry December night sky
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#070b1e');
+      sky.addColorStop(0.58, '#1e1230');
+      sky.addColorStop(1, '#321629');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+      drawBokeh(18, 'rgba(231, 195, 124, 0.22)', 'rgba(232, 158, 173, 0.18)');
+
+      // Stars
+      for (let i = 0; i < 60; i++) {
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(231,195,124,0.85)' : 'rgba(255,248,238,0.8)';
+        ctx.beginPath();
+        ctx.arc((i * 101) % W, (i * 57) % (H * 0.78), (i % 2) * 0.7 + 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Soft warm glow behind the rising wish balloon
+      const bx = W * 0.52;
+      const by = H * 0.36;
+      const halo = ctx.createRadialGradient(bx, by, 10, bx, by, 130);
+      halo.addColorStop(0, 'rgba(232, 158, 173, 0.45)');
+      halo.addColorStop(0.5, 'rgba(231, 195, 124, 0.16)');
+      halo.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(bx, by, 130, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Long flowing golden balloon string drifting downward
+      ctx.strokeStyle = 'rgba(231, 195, 124, 0.78)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, by + 68);
+      ctx.bezierCurveTo(bx - 26, by + 118, bx + 28, by + 158, bx - 8, H + 10);
+      ctx.stroke();
+
+      // Glossy 3D crimson-rose helium wish balloon
+      const bg = ctx.createRadialGradient(bx - 18, by - 22, 6, bx, by, 68);
+      bg.addColorStop(0, '#ffcad8');
+      bg.addColorStop(0.32, '#e26a88');
+      bg.addColorStop(0.75, '#9b2444');
+      bg.addColorStop(1, '#540d22');
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.ellipse(bx, by, 52, 64, -0.06, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Specular glass highlight on balloon
+      ctx.fillStyle = 'rgba(255, 250, 244, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(bx - 20, by - 22, 10, 22, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Balloon knot
+      ctx.fillStyle = '#9b2444';
+      ctx.beginPath();
+      ctx.moveTo(bx - 6, by + 63);
+      ctx.lineTo(bx + 6, by + 63);
+      ctx.lineTo(bx, by + 72);
+      ctx.closePath();
+      ctx.fill();
+
+      // Silhouetted horizon hills at bottom
+      ctx.fillStyle = 'rgba(11, 6, 16, 0.85)';
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, H * 0.84);
+      ctx.quadraticCurveTo(W * 0.3, H * 0.74, W * 0.62, H * 0.82);
+      ctx.quadraticCurveTo(W * 0.84, H * 0.76, W, H * 0.83);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
     } else if (scene === 'future') {
       const sky = ctx.createLinearGradient(0, 0, 0, H * 0.66);
       sky.addColorStop(0, '#0a0b22');
@@ -1629,53 +1703,68 @@
   initLanternCanvas();
 
   function drawSingleLantern(ctx, x, y, s, flicker, label) {
-    const w = 18 * s;
-    const h = 25 * s;
-    const glowR = 34 * s * (0.92 + 0.08 * Math.sin(flicker));
+    const rx = 12.5 * s;
+    const ry = 15.5 * s;
+    const glowR = 30 * s * (0.94 + 0.06 * Math.sin(flicker));
 
+    // Soft rose-gold ambient halo
     const g = ctx.createRadialGradient(x, y, 1, x, y, glowR);
-    g.addColorStop(0, 'rgba(255, 240, 185, 0.55)');
-    g.addColorStop(0.45, 'rgba(231, 165, 92, 0.22)');
+    g.addColorStop(0, 'rgba(232, 158, 173, 0.42)');
+    g.addColorStop(0.5, 'rgba(231, 195, 124, 0.16)');
     g.addColorStop(1, 'transparent');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, glowR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Lantern paper body
-    const bg = ctx.createRadialGradient(x, y + h * 0.1, 1, x, y, h * 0.72);
-    bg.addColorStop(0, '#fff9de');
-    bg.addColorStop(0.45, '#f2b866');
-    bg.addColorStop(1, '#9e3447');
+    // Delicate swaying golden string
+    const swayEnd = Math.sin(flicker * 0.5) * 6 * s;
+    ctx.strokeStyle = 'rgba(231, 195, 124, 0.62)';
+    ctx.lineWidth = Math.max(0.8, 1.1 * s);
+    ctx.beginPath();
+    ctx.moveTo(x, y + ry + 2 * s);
+    ctx.quadraticCurveTo(x - swayEnd * 0.6, y + ry + 14 * s, x + swayEnd, y + ry + 28 * s);
+    ctx.stroke();
+
+    // Glossy 3D helium wish balloon body
+    const bg = ctx.createRadialGradient(x - rx * 0.32, y - ry * 0.34, 1, x, y, ry * 1.15);
+    bg.addColorStop(0, '#ffe3ec');
+    bg.addColorStop(0.38, '#e36f8c');
+    bg.addColorStop(0.78, '#9e2646');
+    bg.addColorStop(1, '#581026');
     ctx.fillStyle = bg;
     ctx.beginPath();
-    ctx.moveTo(x - w * 0.5, y - h * 0.15);
-    ctx.quadraticCurveTo(x - w * 0.55, y - h * 0.56, x, y - h * 0.58);
-    ctx.quadraticCurveTo(x + w * 0.55, y - h * 0.56, x + w * 0.5, y - h * 0.15);
-    ctx.lineTo(x + w * 0.34, y + h * 0.45);
-    ctx.lineTo(x - w * 0.34, y + h * 0.45);
-    ctx.closePath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Flame dot
-    ctx.fillStyle = '#fffce6';
+    // Specular highlight
+    ctx.fillStyle = 'rgba(255, 250, 245, 0.45)';
     ctx.beginPath();
-    ctx.arc(x, y + h * 0.36, 2.2 * s, 0, Math.PI * 2);
+    ctx.ellipse(x - rx * 0.35, y - ry * 0.32, rx * 0.2, ry * 0.34, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tiny knot
+    ctx.fillStyle = '#9e2646';
+    ctx.beginPath();
+    ctx.moveTo(x - 2.2 * s, y + ry);
+    ctx.lineTo(x + 2.2 * s, y + ry);
+    ctx.lineTo(x, y + ry + 3.2 * s);
+    ctx.closePath();
     ctx.fill();
 
     if (label) {
       ctx.font = 'italic 14px "Cormorant Garamond", Georgia, serif';
       const tw = ctx.measureText(label).width;
-      ctx.fillStyle = 'rgba(11, 6, 16, 0.76)';
+      ctx.fillStyle = 'rgba(11, 6, 16, 0.8)';
       ctx.beginPath();
-      ctx.roundRect(x - tw / 2 - 12, y + h * 0.62, tw + 24, 24, 12);
+      ctx.roundRect(x - tw / 2 - 12, y + ry + 14, tw + 24, 24, 12);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(231, 195, 124, 0.45)';
+      ctx.strokeStyle = 'rgba(231, 195, 124, 0.48)';
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.fillStyle = '#fff8ee';
       ctx.textAlign = 'center';
-      ctx.fillText(label, x, y + h * 0.62 + 16);
+      ctx.fillText(label, x, y + ry + 30);
     }
   }
 
